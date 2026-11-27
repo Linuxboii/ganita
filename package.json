@@ -1,0 +1,12 @@
+{
+  "name": "ganita",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Function plotter with a hand-written Pratt parser and symbolic derivatives.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "start": "python -m http.server 8000"
+  },
+  "license": "MIT"
+}

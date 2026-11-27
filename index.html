@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ganita</title>
+  <meta name="description" content="Plot functions, find roots and intersections, and read symbolic derivatives. Parsed by hand, no eval.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23eef2e8'/><path d='M3 26C10 26 12 6 16 6s6 20 13 20' stroke='%23c0392b' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { const t = localStorage.getItem('ganita-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="rail" aria-label="Functions and settings">
+      <header class="title">
+        <h1>Ganita</h1>
+        <p>Type functions of <var>x</var>. Drag the paper to pan, scroll or pinch to zoom.</p>
+      </header>
+
+      <section class="block" aria-labelledby="fnHead">
+        <div class="block-head">
+          <h2 id="fnHead">Functions</h2>
+          <button type="button" class="btn" id="addFn">Add function</button>
+        </div>
+        <ol class="fn-list" id="fnList"></ol>
+      </section>
+
+      <section class="block" aria-labelledby="varHead" id="varBlock" hidden>
+        <h2 id="varHead">Variables</h2>
+        <p class="note">Any letter that is not <var>x</var>, <code>e</code> or <code>pi</code> becomes a slider.</p>
+        <div id="varList"></div>
+      </section>
+
+      <section class="block" aria-labelledby="ptHead">
+        <div class="block-head">
+          <h2 id="ptHead">Points in view</h2>
+          <label class="toggle"><input type="checkbox" id="showPoints" checked> Mark on graph</label>
+        </div>
+        <p class="note" id="ptNote">Roots and intersections inside the visible window, found numerically.</p>
+        <ul class="pt-list" id="ptList"></ul>
+      </section>
+
+      <section class="block help" aria-labelledby="helpHead">
+        <h2 id="helpHead">Syntax</h2>
+        <p><code>2x^2 - 3x + 1</code>, <code>sin(x)/x</code>, <code>log(x, 2)</code>, <code>a*exp(-x^2)</code></p>
+        <p>Functions: sin cos tan sec csc cot asin acos atan sinh cosh tanh exp ln log sqrt cbrt abs floor ceil round sign min max pow.</p>
+        <p>Graph keys: arrows pan, <kbd>+</kbd> and <kbd>-</kbd> zoom, <kbd>0</kbd> resets.</p>
+      </section>
+
+      <footer class="rail-foot">
+        <button type="button" class="btn ghost" id="themeToggle" aria-pressed="false">Chalkboard</button>
+        <button type="button" class="btn ghost" id="clearAll">Start over</button>
+      </footer>
+    </aside>
+
+    <main class="board">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="plot" tabindex="0" role="img" aria-label="Graph of the functions. Focus and use arrow keys to pan, plus and minus to zoom."></canvas>
+        <div class="toolbar" role="toolbar" aria-label="View">
+          <button type="button" class="tool" id="zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" class="tool" id="zoomOut" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="tool wide" id="resetView">Reset view</button>
+        </div>
+        <output class="readout" id="readout" aria-live="off">x 0, y 0</output>
+      </div>
+    </main>
+  </div>
+  <template id="fnTemplate">
+    <li class="fn">
+      <span class="swatch" aria-hidden="true"></span>
+      <div class="fn-main">
+        <div class="fn-input">
+          <label class="fn-label"><span class="fn-name"></span>(<var>x</var>) =</label>
+          <input type="text" class="expr" spellcheck="false" autocomplete="off" autocapitalize="off">
+        </div>
+        <p class="fn-error" role="alert"></p>
+        <p class="fn-deriv"></p>
+        <div class="fn-tools">
+          <label class="toggle"><input type="checkbox" class="vis" checked> Visible</label>
+          <label class="toggle"><input type="checkbox" class="showD"> Plot derivative</label>
+          <button type="button" class="link remove">Remove</button>
+        </div>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

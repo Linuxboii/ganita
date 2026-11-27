@@ -1,0 +1,14 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Node (only used to run tests)
+node_modules/
+npm-debug.log*
+
+# Local exports
+*.log
